@@ -1,0 +1,42 @@
+Main function
+	char *line; <= To hold the userinput
+	char **env_vars; <= To store the envp
+
+	(void)argc;
+	(void)argv;
+	env_vars = envp; (Why dont use malloc)
+
+	setup_signals();
+	while (1)
+	{
+		line = readline(PROMPT);
+		if (!line)
+		{
+			printf("exit\n");
+			break ;
+		}
+		process_input(line, &env_vars);
+		free(line);
+	}
+	rl_clear_history();
+
+In main() => 1. setup_signals()
+			 2. line = readline(PROMPT)
+			 3. process_input(line, &env_vars)
+			 4. rl_clear_history()
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+This function is the "ears" of your shell
+
+void	setup_signals(void)
+{
+	struct sigaction	sa;
+
+	sa.sa_handler = handle_sigint;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = SA_RESTART;
+	sigaction(SIGINT, &sa, NULL);
+
+	signal(SIGQUIT, SIG_IGN);
+}
